@@ -38,7 +38,7 @@
     <text x="480" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">NVLink Switch System (5th-gen NVSwitch)</text>
     <text x="480" y="160" text-anchor="middle" font-size="11" fill="#78350F">9 個 Switch Tray × 2 NVSwitch5 ASIC = 18 顆</text>
     <text x="480" y="178" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#78350F">總雙向頻寬 130 TB/s · 全互聯 72 顆 B300 GPU</text>
-    <text x="480" y="196" text-anchor="middle" font-size="11" fill="#78350F">任兩 GPU 之間 1.8 TB/s 線速無阻塞</text>
+    <text x="480" y="196" text-anchor="middle" font-size="11" fill="#78350F">每 GPU aggregate 1.8 TB/s · rack bisection 130 TB/s</text>
     <text x="480" y="216" text-anchor="middle" font-size="10" font-style="italic" fill="#6B7280">位置：NVL72 機櫃中段 Switch Tray，銅纜背板下行至 18 個 Compute Tray</text>
     <text x="480" y="238" text-anchor="middle" font-size="10" fill="#92400E" font-weight="600">入口埠位置 →</text>
   </g>
@@ -224,7 +224,7 @@
     <text x="735" y="744" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">上層協議 (共用 SerDes PHY)</text>
     <rect x="545" y="754" width="14" height="14" fill="#F59E0B"/>
     <text x="567" y="766" font-size="11" font-weight="700" fill="#92400E">NVLink 5</text>
-    <text x="650" y="766" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#4B5563">2 lane/link · 100 GB/s</text>
+    <text x="650" y="766" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#4B5563">200 Gbps PAM4 · 2 lane/dir · 100 GB/s</text>
     <rect x="545" y="774" width="14" height="14" fill="#3B82F6"/>
     <text x="567" y="786" font-size="11" font-weight="700" fill="#1E40AF">PCIe Gen 6</text>
     <text x="650" y="786" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#4B5563">64 GT/s · x16 = 256 GB/s</text>

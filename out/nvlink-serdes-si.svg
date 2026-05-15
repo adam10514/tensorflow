@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif">
+  <defs>
+    <marker id="flow-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0EA5E9"/>
+    </marker>
+    <marker id="dim-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="920" fill="#F8FAFC"/>
+
+  <!-- ============ TITLE ============ -->
+  <text x="700" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">NVLink 5 — 200 Gbps PAM4 SerDes 通道特性化 (Signal Integrity Training)</text>
+  <text x="700" y="58" text-anchor="middle" font-size="13" fill="#64748B">Lane → Frequency → Loss → α(f) → TDR · 配合 TX FFE + RX CTLE/DFE + KP4 FEC 達 BER &lt; 1e-15</text>
+
+  <!-- ============ SECTION ① : Channel Under Test ============ -->
+  <text x="20" y="92" font-size="13" font-weight="700" fill="#0F172A">① 受測通道 (Channel Under Test) — GPU TX → NVSwitch RX 一條差動對</text>
+
+  <rect x="30" y="102" width="1340" height="120" rx="8" fill="white" stroke="#94A3B8" stroke-width="1.5"/>
+
+  <!-- 9 blocks chained with horizontal connectors -->
+  <!-- y=128-178 for block body, baseline arrows at y=153 -->
+
+  <g><rect x="50" y="128" width="118" height="56" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="109" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#9A3412">TX SerDes</text>
+    <text x="109" y="164" text-anchor="middle" font-size="9" fill="#9A3412">200 Gbps PAM4</text>
+    <text x="109" y="178" text-anchor="middle" font-size="8" font-style="italic" fill="#C2410C">B300 IO die</text>
+  </g>
+
+  <line x1="168" y1="156" x2="198" y2="156" stroke="#475569" stroke-width="1.5"/>
+
+  <g><rect x="198" y="128" width="96" height="56" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="246" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">Package</text>
+    <text x="246" y="164" text-anchor="middle" font-size="9" fill="#15803D">CoWoS-L</text>
+    <text x="246" y="178" text-anchor="middle" font-size="8" font-style="italic" fill="#16A34A">~3 dB @ 56G</text>
+  </g>
+
+  <line x1="294" y1="156" x2="324" y2="156" stroke="#475569" stroke-width="1.5"/>
+
+  <g><rect x="324" y="128" width="118" height="56" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="383" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">PCB Trace</text>
+    <text x="383" y="164" text-anchor="middle" font-size="9" fill="#1D4ED8">Megtron-7 · 4"</text>
+    <text x="383" y="178" text-anchor="middle" font-size="8" font-style="italic" fill="#2563EB">~8 dB @ 56G</text>
+  </g>
+
+  <line x1="442" y1="156" x2="472" y2="156" stroke="#475569" stroke-width="1.5"/>
+
+  <g><rect x="472" y="128" width="96" height="56" rx="4" fill="#FDF4FF" stroke="#A21CAF" stroke-width="1.5"/>
+    <text x="520" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#86198F">Connector</text>
+    <text x="520" y="164" text-anchor="middle" font-size="9" fill="#86198F">Backplane</text>
+    <text x="520" y="178" text-anchor="middle" font-size="8" font-style="italic" fill="#A21CAF">~2 dB · echo</text>
+  </g>
+
+  <line x1="568" y1="156" x2="598" y2="156" stroke="#475569" stroke-width="1.5"/>
+
+  <g><rect x="598" y="128" width="148" height="56" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+    <text x="672" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">NVLink Copper Cable</text>
+    <text x="672" y="164" text-anchor="middle" font-size="9" fill="#92400E">~1 m · twinax</text>
+    <text x="672" y="178" text-anchor="middle" font-size="8" font-style="italic" fill="#B45309">~14 dB @ 56G</text>
+  </g>
+
+  <line x1="746" y1="156" x2="776" y2="156" stroke="#475569" stroke-width="1.5"/>
+
+  <g><rect x="776" y="128" width="96" height="56" rx="4" fill="#FDF4FF" stroke="#A21CAF" stroke-width="1.5"/>
+    <text x="824" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#86198F">Connector</text>
+    <text x="824" y="164" text-anchor="middle" font-size="9" fill="#86198F">Switch tray</text>
+    <text x="824" y="178" text-anchor="middle" font-size="8" font-style="italic" fill="#A21CAF">~2 dB · echo</text>
+  </g>
+
+  <line x1="872" y1="156" x2="902" y2="156" stroke="#475569" stroke-width="1.5"/>
+
+  <g><rect x="902" y="128" width="118" height="56" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="961" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">PCB Trace</text>
+    <text x="961" y="164" text-anchor="middle" font-size="9" fill="#1D4ED8">Megtron-7 · 4"</text>
+    <text x="961" y="178" text-anchor="middle" font-size="8" font-style="italic" fill="#2563EB">~8 dB @ 56G</text>
+  </g>
+
+  <line x1="1020" y1="156" x2="1050" y2="156" stroke="#475569" stroke-width="1.5"/>
+
+  <g><rect x="1050" y="128" width="96" height="56" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="1098" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">Package</text>
+    <text x="1098" y="164" text-anchor="middle" font-size="9" fill="#15803D">NVSwitch</text>
+    <text x="1098" y="178" text-anchor="middle" font-size="8" font-style="italic" fill="#16A34A">~3 dB @ 56G</text>
+  </g>
+
+  <line x1="1146" y1="156" x2="1176" y2="156" stroke="#475569" stroke-width="1.5"/>
+
+  <g><rect x="1176" y="128" width="118" height="56" rx="4" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="1235" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#9A3412">RX SerDes</text>
+    <text x="1235" y="164" text-anchor="middle" font-size="9" fill="#9A3412">CTLE+DFE+FFE</text>
+    <text x="1235" y="178" text-anchor="middle" font-size="8" font-style="italic" fill="#C2410C">NVSwitch5 die</text>
+  </g>
+
+  <!-- Total loss annotation -->
+  <text x="700" y="208" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#374151">Total channel IL @ 56 GHz ≈ <tspan font-weight="700" fill="#0F172A">‑40 dB</tspan> · 預算分配：~16 dB PCB + ~14 dB cable + ~6 dB pkg + ~4 dB conn</text>
+
+  <!-- ============ SECTION ② : 5-Stage SI Training Flow ============ -->
+  <text x="20" y="252" font-size="13" font-weight="700" fill="#0F172A">② 通道特性化工作流程 (Lane → Frequency → Loss → α(f) → TDR)</text>
+
+  <!-- Five card panels -->
+  <!-- Layout: cards at x=30, 300, 570, 840, 1110; width=240; y=265-655 -->
+
+  <!-- ===== CARD 1: Lane ===== -->
+  <rect x="30" y="265" width="240" height="390" rx="8" fill="white" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="30" y="265" width="240" height="38" rx="8" fill="#16A34A"/>
+  <rect x="30" y="290" width="240" height="13" fill="#16A34A"/>
+  <text x="48" y="291" font-size="11" font-weight="700" fill="white">STAGE 1</text>
+  <text x="150" y="291" text-anchor="middle" font-size="15" font-weight="700" fill="white">Lane · 物理通道</text>
+  <text x="150" y="324" text-anchor="middle" font-size="10" fill="#0F172A">識別待測差動對的幾何結構</text>
+  <text x="150" y="340" text-anchor="middle" font-size="10" fill="#0F172A">與材料堆疊，建立 Z₀ 基準</text>
+
+  <!-- Cross-section visualization -->
+  <g id="lane-viz">
+    <!-- Top GND -->
+    <rect x="55" y="365" width="190" height="18" fill="#94A3B8" stroke="#475569" stroke-width="0.5"/>
+    <text x="48" y="377" text-anchor="end" font-size="9" fill="#475569">GND</text>
+    <!-- Top dielectric -->
+    <rect x="55" y="383" width="190" height="35" fill="#FEF3C7" stroke="#D97706" stroke-width="0.5" stroke-dasharray="2 2"/>
+    <text x="250" y="404" font-size="9" fill="#92400E">εᵣ ≈ 3.0</text>
+    <!-- Signal traces S+ and S- -->
+    <rect x="90" y="408" width="48" height="10" fill="#F59E0B" stroke="#92400E" stroke-width="0.6"/>
+    <text x="114" y="403" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">S+</text>
+    <rect x="162" y="408" width="48" height="10" fill="#F59E0B" stroke="#92400E" stroke-width="0.6"/>
+    <text x="186" y="403" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">S−</text>
+    <!-- Bottom dielectric -->
+    <rect x="55" y="418" width="190" height="35" fill="#FEF3C7" stroke="#D97706" stroke-width="0.5" stroke-dasharray="2 2"/>
+    <!-- Bottom GND -->
+    <rect x="55" y="453" width="190" height="18" fill="#94A3B8" stroke="#475569" stroke-width="0.5"/>
+    <text x="48" y="465" text-anchor="end" font-size="9" fill="#475569">GND</text>
+    <!-- Dimension labels: spacing S between traces -->
+    <line x1="138" y1="490" x2="162" y2="490" stroke="#475569" stroke-width="1" marker-start="url(#dim-arr)" marker-end="url(#dim-arr)"/>
+    <text x="150" y="503" text-anchor="middle" font-size="9" fill="#475569">S</text>
+    <!-- Width W -->
+    <line x1="90" y1="490" x2="138" y2="490" stroke="#475569" stroke-width="1" marker-start="url(#dim-arr)" marker-end="url(#dim-arr)"/>
+    <text x="114" y="503" text-anchor="middle" font-size="9" fill="#475569">W</text>
+  </g>
+
+  <!-- Card 1 formula/note -->
+  <rect x="40" y="525" width="220" height="120" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+  <text x="150" y="546" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">Differential Stripline</text>
+  <text x="150" y="565" text-anchor="middle" font-size="9" font-family="ui-monospace,Menlo,monospace" fill="#15803D">Z₀_diff ≈ 2·Z_se·(1 − k)</text>
+  <text x="150" y="583" text-anchor="middle" font-size="10" font-weight="700" fill="#15803D">目標 Z₀ = 100 Ω ± 5 %</text>
+  <text x="50" y="603" font-size="9" fill="#0F172A">• 量測：VNA TDR 校正</text>
+  <text x="50" y="618" font-size="9" fill="#0F172A">• 變數：W、S、H、εᵣ、tanδ</text>
+  <text x="50" y="633" font-size="9" fill="#0F172A">• 工具：HFSS / Q3D / Polar Si9000</text>
+
+  <!-- ===== CARD 2: Frequency ===== -->
+  <rect x="300" y="265" width="240" height="390" rx="8" fill="white" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="300" y="265" width="240" height="38" rx="8" fill="#2563EB"/>
+  <rect x="300" y="290" width="240" height="13" fill="#2563EB"/>
+  <text x="318" y="291" font-size="11" font-weight="700" fill="white">STAGE 2</text>
+  <text x="420" y="291" text-anchor="middle" font-size="15" font-weight="700" fill="white">Frequency · 頻率掃描</text>
+  <text x="420" y="324" text-anchor="middle" font-size="10" fill="#0F172A">決定量測頻率範圍：覆蓋 Nyquist</text>
+  <text x="420" y="340" text-anchor="middle" font-size="10" fill="#0F172A">與所有有效信號能量帶</text>
+
+  <!-- Frequency axis visualization -->
+  <g id="freq-viz">
+    <!-- Axis line -->
+    <line x1="325" y1="470" x2="525" y2="470" stroke="#0F172A" stroke-width="1.5"/>
+    <!-- Tick marks -->
+    <line x1="325" y1="468" x2="325" y2="476" stroke="#0F172A" stroke-width="1"/>
+    <text x="325" y="490" text-anchor="middle" font-size="9" fill="#0F172A">0</text>
+    <line x1="375" y1="468" x2="375" y2="476" stroke="#0F172A" stroke-width="1"/>
+    <text x="375" y="490" text-anchor="middle" font-size="9" fill="#0F172A">25</text>
+    <line x1="425" y1="468" x2="425" y2="476" stroke="#0F172A" stroke-width="1"/>
+    <text x="425" y="490" text-anchor="middle" font-size="9" fill="#0F172A">50</text>
+    <line x1="475" y1="468" x2="475" y2="476" stroke="#0F172A" stroke-width="1"/>
+    <text x="475" y="490" text-anchor="middle" font-size="9" fill="#0F172A">75</text>
+    <line x1="525" y1="468" x2="525" y2="476" stroke="#0F172A" stroke-width="1"/>
+    <text x="525" y="490" text-anchor="middle" font-size="9" fill="#0F172A">100 GHz</text>
+
+    <!-- Energy envelope (sinc-like decaying) -->
+    <path d="M 325 380 Q 380 388 425 410 Q 470 440 525 458" stroke="#3B82F6" stroke-width="2" fill="none" opacity="0.7"/>
+    <path d="M 325 380 Q 380 388 425 410 Q 470 440 525 458 L 525 470 L 325 470 Z" fill="#3B82F6" opacity="0.15"/>
+    <text x="345" y="378" font-size="9" fill="#1D4ED8" font-style="italic">PAM4 signal PSD</text>
+
+    <!-- Half-Nyquist marker -->
+    <line x1="381" y1="395" x2="381" y2="470" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="381" y="390" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">½Fₙ</text>
+    <text x="381" y="378" text-anchor="middle" font-size="8" fill="#15803D">28 GHz</text>
+
+    <!-- Nyquist marker -->
+    <line x1="437" y1="370" x2="437" y2="470" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 2"/>
+    <text x="437" y="365" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">Fₙᵧq</text>
+    <text x="437" y="353" text-anchor="middle" font-size="9" fill="#B91C1C">56 GHz</text>
+  </g>
+
+  <!-- Card 2 note -->
+  <rect x="310" y="525" width="220" height="120" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="420" y="546" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">PAM4 Nyquist 計算</text>
+  <text x="420" y="566" text-anchor="middle" font-size="9" font-family="ui-monospace,Menlo,monospace" fill="#1D4ED8">Fₙᵧq = Baud / 2 = 112 / 2</text>
+  <text x="420" y="582" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">= 56 GHz</text>
+  <text x="320" y="603" font-size="9" fill="#0F172A">• 掃頻：DC ~ 1.5× Fₙᵧq</text>
+  <text x="320" y="618" font-size="9" fill="#0F172A">• 量測：VNA / S-parameter</text>
+  <text x="320" y="633" font-size="9" fill="#0F172A">• 採樣：解析度 ≤ 100 MHz</text>
+
+  <!-- ===== CARD 3: Loss ===== -->
+  <rect x="570" y="265" width="240" height="390" rx="8" fill="white" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="570" y="265" width="240" height="38" rx="8" fill="#EA580C"/>
+  <rect x="570" y="290" width="240" height="13" fill="#EA580C"/>
+  <text x="588" y="291" font-size="11" font-weight="700" fill="white">STAGE 3</text>
+  <text x="690" y="291" text-anchor="middle" font-size="15" font-weight="700" fill="white">Loss · 插入損耗 S₂₁</text>
+  <text x="690" y="324" text-anchor="middle" font-size="10" fill="#0F172A">量測 IL(f) = −20·log|S₂₁|</text>
+  <text x="690" y="340" text-anchor="middle" font-size="10" fill="#0F172A">確認通道是否符合 FEC budget</text>
+
+  <!-- S21 plot -->
+  <g id="loss-viz">
+    <!-- Plot frame -->
+    <line x1="600" y1="370" x2="600" y2="500" stroke="#0F172A" stroke-width="1"/>
+    <line x1="600" y1="500" x2="790" y2="500" stroke="#0F172A" stroke-width="1"/>
+    <!-- Y axis ticks: 0, -10, -20, -30, -40 dB -->
+    <text x="595" y="374" text-anchor="end" font-size="8" fill="#475569">0</text>
+    <line x1="598" y1="395" x2="602" y2="395" stroke="#475569" stroke-width="0.8"/>
+    <text x="595" y="399" text-anchor="end" font-size="8" fill="#475569">−10</text>
+    <line x1="598" y1="425" x2="602" y2="425" stroke="#475569" stroke-width="0.8"/>
+    <text x="595" y="429" text-anchor="end" font-size="8" fill="#475569">−20</text>
+    <line x1="598" y1="455" x2="602" y2="455" stroke="#475569" stroke-width="0.8"/>
+    <text x="595" y="459" text-anchor="end" font-size="8" fill="#475569">−30</text>
+    <line x1="598" y1="485" x2="602" y2="485" stroke="#475569" stroke-width="0.8"/>
+    <text x="595" y="489" text-anchor="end" font-size="8" fill="#475569">−40</text>
+    <!-- X axis ticks: 0, 25, 50, 75, 100 -->
+    <text x="600" y="513" text-anchor="middle" font-size="8" fill="#475569">0</text>
+    <line x1="647" y1="498" x2="647" y2="502" stroke="#475569" stroke-width="0.8"/>
+    <text x="647" y="513" text-anchor="middle" font-size="8" fill="#475569">25</text>
+    <line x1="695" y1="498" x2="695" y2="502" stroke="#475569" stroke-width="0.8"/>
+    <text x="695" y="513" text-anchor="middle" font-size="8" fill="#475569">50</text>
+    <line x1="742" y1="498" x2="742" y2="502" stroke="#475569" stroke-width="0.8"/>
+    <text x="742" y="513" text-anchor="middle" font-size="8" fill="#475569">75</text>
+    <text x="790" y="513" text-anchor="middle" font-size="8" fill="#475569">100 GHz</text>
+    <text x="608" y="362" font-size="9" font-weight="700" fill="#475569">IL (dB)</text>
+
+    <!-- FEC threshold line at -32 dB (y = 365 + 32*3 = 461) -->
+    <line x1="600" y1="461" x2="790" y2="461" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 2"/>
+    <text x="790" y="458" text-anchor="end" font-size="8" font-weight="700" fill="#B91C1C">FEC budget −32 dB</text>
+
+    <!-- Nyquist vertical line at 56 GHz, x = 600+56*1.9 = 706 -->
+    <line x1="706" y1="365" x2="706" y2="500" stroke="#16A34A" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="706" y="363" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">Fₙᵧq</text>
+
+    <!-- S21 curve -->
+    <path d="M 600 372 Q 660 395 695 425 Q 730 458 790 488" stroke="#EA580C" stroke-width="2.5" fill="none"/>
+    <!-- Intersection marker at (706, ~432) -->
+    <circle cx="706" cy="432" r="3.5" fill="#0F172A"/>
+    <text x="715" y="421" font-size="9" font-weight="700" fill="#0F172A">−28 dB @ Fₙᵧq</text>
+  </g>
+
+  <!-- Card 3 note -->
+  <rect x="580" y="525" width="220" height="120" rx="4" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="690" y="546" text-anchor="middle" font-size="10" font-weight="700" fill="#9A3412">IL Budget @ Fₙᵧq</text>
+  <text x="690" y="566" text-anchor="middle" font-size="9" font-family="ui-monospace,Menlo,monospace" fill="#9A3412">IEEE 802.3df: ≤ −32 dB</text>
+  <text x="690" y="582" text-anchor="middle" font-size="10" font-weight="700" fill="#9A3412">本通道：−28 dB ✓ (4 dB margin)</text>
+  <text x="590" y="603" font-size="9" fill="#0F172A">• S₂₁、S₁₁、S₁₂、S₂₂</text>
+  <text x="590" y="618" font-size="9" fill="#0F172A">• ILD、ICN、IRL 等 metric</text>
+  <text x="590" y="633" font-size="9" fill="#0F172A">• 工具：Keysight PathWave</text>
+
+  <!-- ===== CARD 4: α(f) ===== -->
+  <rect x="840" y="265" width="240" height="390" rx="8" fill="white" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="840" y="265" width="240" height="38" rx="8" fill="#A21CAF"/>
+  <rect x="840" y="290" width="240" height="13" fill="#A21CAF"/>
+  <text x="858" y="291" font-size="11" font-weight="700" fill="white">STAGE 4</text>
+  <text x="960" y="291" text-anchor="middle" font-size="15" font-weight="700" fill="white">α(f) · 衰減模型</text>
+  <text x="960" y="324" text-anchor="middle" font-size="10" fill="#0F172A">把 IL 拆解為頻率函數模型，</text>
+  <text x="960" y="340" text-anchor="middle" font-size="10" fill="#0F172A">區分 skin / dielectric / radiation</text>
+
+  <!-- α(f) plot -->
+  <g id="alpha-viz">
+    <!-- Plot frame -->
+    <line x1="870" y1="370" x2="870" y2="500" stroke="#0F172A" stroke-width="1"/>
+    <line x1="870" y1="500" x2="1060" y2="500" stroke="#0F172A" stroke-width="1"/>
+    <!-- Axis labels -->
+    <text x="868" y="367" text-anchor="end" font-size="9" font-weight="700" fill="#475569">α</text>
+    <text x="1062" y="513" text-anchor="end" font-size="8" fill="#475569">f</text>
+
+    <!-- Skin effect: alpha_skin × sqrt(f), starts gentle, slows -->
+    <path d="M 870 500 Q 920 480 970 462 Q 1015 450 1060 442" stroke="#F59E0B" stroke-width="1.8" fill="none" stroke-dasharray="4 3"/>
+    <text x="1062" y="445" font-size="9" font-weight="700" fill="#92400E">∝√f (skin)</text>
+
+    <!-- Dielectric: alpha_diel × f, linear -->
+    <path d="M 870 500 L 1060 410" stroke="#A855F7" stroke-width="1.8" fill="none" stroke-dasharray="4 3"/>
+    <text x="1062" y="413" font-size="9" font-weight="700" fill="#6B21A8">∝f (diel)</text>
+
+    <!-- Total: sum, solid -->
+    <path d="M 870 500 Q 910 470 950 442 Q 1000 410 1060 378" stroke="#0F172A" stroke-width="2.5" fill="none"/>
+    <text x="1062" y="380" font-size="9" font-weight="700" fill="#0F172A">total</text>
+
+    <!-- Origin label -->
+    <text x="865" y="513" text-anchor="end" font-size="8" fill="#475569">0</text>
+  </g>
+
+  <!-- Card 4 note -->
+  <rect x="850" y="525" width="220" height="120" rx="4" fill="#FDF4FF" stroke="#E9D5FF" stroke-width="1"/>
+  <text x="960" y="546" text-anchor="middle" font-size="10" font-weight="700" fill="#6B21A8">兩項損耗模型</text>
+  <text x="960" y="566" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#6B21A8">α(f) = α_s √f + α_d ·f</text>
+  <text x="860" y="586" font-size="9" fill="#0F172A">• α_s：導體 skin effect (低~中頻)</text>
+  <text x="860" y="601" font-size="9" fill="#0F172A">• α_d：介質 tan δ × f (中~高頻)</text>
+  <text x="860" y="616" font-size="9" fill="#0F172A">• 用於外推、調 PCB 材料</text>
+  <text x="860" y="631" font-size="9" fill="#0F172A">• Megtron-7：tan δ ≈ 0.002</text>
+
+  <!-- ===== CARD 5: TDR ===== -->
+  <rect x="1110" y="265" width="240" height="390" rx="8" fill="white" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="1110" y="265" width="240" height="38" rx="8" fill="#DC2626"/>
+  <rect x="1110" y="290" width="240" height="13" fill="#DC2626"/>
+  <text x="1128" y="291" font-size="11" font-weight="700" fill="white">STAGE 5</text>
+  <text x="1230" y="291" text-anchor="middle" font-size="15" font-weight="700" fill="white">TDR · 時域反射</text>
+  <text x="1230" y="324" text-anchor="middle" font-size="10" fill="#0F172A">把 IL 變化定位到實體位置：</text>
+  <text x="1230" y="340" text-anchor="middle" font-size="10" fill="#0F172A">找連接器、via、bump 異常</text>
+
+  <!-- TDR plot: Z vs distance -->
+  <g id="tdr-viz">
+    <!-- Plot frame -->
+    <line x1="1140" y1="370" x2="1140" y2="500" stroke="#0F172A" stroke-width="1"/>
+    <line x1="1140" y1="500" x2="1330" y2="500" stroke="#0F172A" stroke-width="1"/>
+
+    <text x="1138" y="367" text-anchor="end" font-size="9" font-weight="700" fill="#475569">Z (Ω)</text>
+    <text x="1332" y="513" text-anchor="end" font-size="8" fill="#475569">distance</text>
+
+    <!-- Reference 100 Ω line (mid) at y=435 -->
+    <line x1="1140" y1="435" x2="1330" y2="435" stroke="#16A34A" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="1136" y="438" text-anchor="end" font-size="8" font-weight="700" fill="#15803D">100</text>
+
+    <!-- Upper bound 110 Ω at y=420 -->
+    <line x1="1140" y1="420" x2="1330" y2="420" stroke="#DC2626" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.5"/>
+    <text x="1136" y="423" text-anchor="end" font-size="8" fill="#B91C1C">110</text>
+    <!-- Lower bound 90 Ω at y=450 -->
+    <line x1="1140" y1="450" x2="1330" y2="450" stroke="#DC2626" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.5"/>
+    <text x="1136" y="453" text-anchor="end" font-size="8" fill="#B91C1C">90</text>
+
+    <!-- TDR trace: flat at 100, bump up at conn, dip at via, bump up at conn -->
+    <path d="M 1140 435 L 1170 435 L 1180 422 L 1195 422 L 1205 435 L 1230 435 L 1240 448 L 1255 448 L 1265 435 L 1285 435 L 1295 418 L 1310 418 L 1320 435 L 1330 435"
+          stroke="#DC2626" stroke-width="2" fill="none"/>
+
+    <!-- Annotations -->
+    <text x="1188" y="412" text-anchor="middle" font-size="8" fill="#B91C1C">conn</text>
+    <text x="1248" y="465" text-anchor="middle" font-size="8" fill="#B91C1C">via</text>
+    <text x="1303" y="408" text-anchor="middle" font-size="8" fill="#B91C1C">conn</text>
+  </g>
+
+  <!-- Card 5 note -->
+  <rect x="1120" y="525" width="220" height="120" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="1230" y="546" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">阻抗一致性目標</text>
+  <text x="1230" y="566" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#B91C1C">Z(d) = 100 Ω ± 10 %</text>
+  <text x="1130" y="586" font-size="9" fill="#0F172A">• 量測：TDR 步階訊號 (~20 ps)</text>
+  <text x="1130" y="601" font-size="9" fill="#0F172A">• 找：連接器、via stub、anti-pad</text>
+  <text x="1130" y="616" font-size="9" fill="#0F172A">• 高頻反射 → 補 BGA / pad</text>
+  <text x="1130" y="631" font-size="9" fill="#0F172A">• 工具：Keysight DCA-X / N1055A</text>
+
+  <!-- Flow arrows between cards -->
+  <line x1="272" y1="284" x2="298" y2="284" stroke="#0EA5E9" stroke-width="3" marker-end="url(#flow-arr)"/>
+  <line x1="542" y1="284" x2="568" y2="284" stroke="#0EA5E9" stroke-width="3" marker-end="url(#flow-arr)"/>
+  <line x1="812" y1="284" x2="838" y2="284" stroke="#0EA5E9" stroke-width="3" marker-end="url(#flow-arr)"/>
+  <line x1="1082" y1="284" x2="1108" y2="284" stroke="#0EA5E9" stroke-width="3" marker-end="url(#flow-arr)"/>
+
+  <!-- ============ SECTION ③ : Link Budget + Eye Diagram ============ -->
+  <text x="20" y="685" font-size="13" font-weight="700" fill="#0F172A">③ 套用結果 — Link Budget &amp; Receiver Eye Diagram</text>
+
+  <!-- Left panel: Eye diagram -->
+  <rect x="30" y="695" width="560" height="210" rx="8" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="310" y="717" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">RX-side PAM4 Eye Diagram (after CTLE + DFE + FFE)</text>
+
+  <g id="eye-viz">
+    <!-- Eye area background -->
+    <rect x="60" y="730" width="500" height="160" fill="#0F172A"/>
+
+    <!-- 4 horizontal level reference lines -->
+    <line x1="60" y1="745" x2="560" y2="745" stroke="#475569" stroke-width="0.5" stroke-dasharray="2 2"/>
+    <line x1="60" y1="785" x2="560" y2="785" stroke="#475569" stroke-width="0.5" stroke-dasharray="2 2"/>
+    <line x1="60" y1="825" x2="560" y2="825" stroke="#475569" stroke-width="0.5" stroke-dasharray="2 2"/>
+    <line x1="60" y1="865" x2="560" y2="865" stroke="#475569" stroke-width="0.5" stroke-dasharray="2 2"/>
+    <text x="55" y="748" text-anchor="end" font-size="9" fill="#94A3B8">+3</text>
+    <text x="55" y="788" text-anchor="end" font-size="9" fill="#94A3B8">+1</text>
+    <text x="55" y="828" text-anchor="end" font-size="9" fill="#94A3B8">−1</text>
+    <text x="55" y="868" text-anchor="end" font-size="9" fill="#94A3B8">−3</text>
+
+    <!-- 3 eye openings: between +3 & +1, +1 & -1, -1 & -3 -->
+    <!-- Upper eye -->
+    <path d="M 100 745 Q 200 770 310 770 Q 420 770 520 745 M 100 785 Q 200 760 310 760 Q 420 760 520 785" stroke="#76B900" stroke-width="1.5" fill="none" opacity="0.8"/>
+    <ellipse cx="310" cy="765" rx="60" ry="3" fill="none" stroke="#76B900" stroke-width="0.8" opacity="0.7"/>
+    <!-- Middle eye -->
+    <path d="M 100 785 Q 200 810 310 810 Q 420 810 520 785 M 100 825 Q 200 800 310 800 Q 420 800 520 825" stroke="#76B900" stroke-width="1.5" fill="none" opacity="0.8"/>
+    <ellipse cx="310" cy="805" rx="60" ry="3" fill="none" stroke="#76B900" stroke-width="0.8" opacity="0.7"/>
+    <!-- Lower eye -->
+    <path d="M 100 825 Q 200 850 310 850 Q 420 850 520 825 M 100 865 Q 200 840 310 840 Q 420 840 520 865" stroke="#76B900" stroke-width="1.5" fill="none" opacity="0.8"/>
+    <ellipse cx="310" cy="845" rx="60" ry="3" fill="none" stroke="#76B900" stroke-width="0.8" opacity="0.7"/>
+
+    <!-- Eye height marker -->
+    <line x1="310" y1="762" x2="310" y2="768" stroke="#F59E0B" stroke-width="2"/>
+    <text x="325" y="768" font-size="9" font-weight="700" fill="#F59E0B">Eye H</text>
+
+    <!-- Eye width marker -->
+    <line x1="250" y1="805" x2="370" y2="805" stroke="#F59E0B" stroke-width="1" stroke-dasharray="2 1"/>
+    <text x="375" y="809" font-size="9" font-weight="700" fill="#F59E0B">Eye W (UI)</text>
+
+    <!-- UI markers -->
+    <text x="100" y="897" text-anchor="middle" font-size="8" fill="#94A3B8">0</text>
+    <text x="310" y="897" text-anchor="middle" font-size="8" fill="#94A3B8">0.5 UI</text>
+    <text x="520" y="897" text-anchor="middle" font-size="8" fill="#94A3B8">1 UI</text>
+  </g>
+
+  <!-- Right panel: Link budget table -->
+  <rect x="610" y="695" width="760" height="210" rx="8" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="990" y="717" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">Link Budget — 從通道 IL 到 BER &lt; 1e-15</text>
+
+  <!-- Budget table -->
+  <g id="budget" font-family="ui-monospace,Menlo,monospace" font-size="11">
+    <text x="630" y="745" fill="#0F172A" font-weight="700">項目</text>
+    <text x="900" y="745" fill="#0F172A" font-weight="700">值 (dB)</text>
+    <text x="1030" y="745" fill="#0F172A" font-weight="700">說明</text>
+    <line x1="625" y1="752" x2="1360" y2="752" stroke="#CBD5E1" stroke-width="1"/>
+
+    <text x="630" y="770" fill="#0F172A">Channel IL @ 56 GHz</text>
+    <text x="900" y="770" fill="#B91C1C" font-weight="700">−40.0</text>
+    <text x="1030" y="770" fill="#475569" font-style="italic" font-family="system-ui">封裝 + PCB + 連接器 + 線纜</text>
+
+    <text x="630" y="788" fill="#0F172A">TX FFE 補償</text>
+    <text x="900" y="788" fill="#15803D" font-weight="700">+ 6.0</text>
+    <text x="1030" y="788" fill="#475569" font-style="italic" font-family="system-ui">3-tap pre-emphasis</text>
+
+    <text x="630" y="806" fill="#0F172A">RX CTLE + DFE + FFE</text>
+    <text x="900" y="806" fill="#15803D" font-weight="700">+18.0</text>
+    <text x="1030" y="806" fill="#475569" font-style="italic" font-family="system-ui">類比 + 數位均衡器</text>
+
+    <text x="630" y="824" fill="#0F172A">FEC coding gain (KP4)</text>
+    <text x="900" y="824" fill="#15803D" font-weight="700">+ 6.5</text>
+    <text x="1030" y="824" fill="#475569" font-style="italic" font-family="system-ui">RS(544,514) · BER 1e-4 → 1e-15</text>
+
+    <text x="630" y="842" fill="#0F172A">Crosstalk + Jitter penalty</text>
+    <text x="900" y="842" fill="#B91C1C" font-weight="700">− 3.5</text>
+    <text x="1030" y="842" fill="#475569" font-style="italic" font-family="system-ui">NEXT/FEXT、Rj、Dj</text>
+
+    <line x1="625" y1="852" x2="1360" y2="852" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="630" y="872" fill="#0F172A" font-weight="700">Net margin</text>
+    <text x="900" y="872" fill="#15803D" font-weight="700">+ 5.0 dB ✓</text>
+    <text x="1030" y="872" fill="#0F172A" font-style="italic" font-family="system-ui">滿足 BER &lt; 1e-15 規範</text>
+
+    <text x="630" y="894" fill="#64748B" font-size="9" font-family="system-ui" font-style="italic">公式：Net = TX_EQ + RX_EQ + FEC − |IL| − XT − Jitter；目標 ≥ 3 dB</text>
+  </g>
+</svg>
