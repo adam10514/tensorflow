@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1020" font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif">
+  <defs>
+    <marker id="arr-nvlink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-pcie" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arr-ib" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A855F7"/>
+    </marker>
+    <marker id="arr-c2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF4444"/>
+    </marker>
+    <linearGradient id="gpu-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#76B900"/>
+      <stop offset="100%" stop-color="#4D7C0F"/>
+    </linearGradient>
+    <linearGradient id="cpu-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1500" height="1020" fill="#F8FAFC"/>
+
+  <!-- ============ TITLE ============ -->
+  <text x="750" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">NVIDIA Interconnect Technology Stack — Blackwell Ultra 世代 (GB300 NVL72)</text>
+  <text x="750" y="60" text-anchor="middle" font-size="13" fill="#64748B">NVLink 5 · NVSwitch 5 · NVLink-C2C · PCIe Gen 5/6 · 224G PAM4 SerDes · InfiniBand XDR · Spectrum-X · ConnectX-8 / BlueField-3</text>
+
+  <!-- ============ BAND A: Cluster Fabric ============ -->
+  <text x="20" y="98" font-size="13" font-weight="700" fill="#0F172A">① 機櫃 / 多節點層 (Rack &amp; Cluster Fabric)</text>
+
+  <!-- NVLink Switch System (LEFT, widened to span both GPU x positions) -->
+  <g id="nvlink-switch">
+    <rect x="80" y="115" width="800" height="140" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5"/>
+    <text x="480" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">NVLink Switch System (5th-gen NVSwitch)</text>
+    <text x="480" y="160" text-anchor="middle" font-size="11" fill="#78350F">9 個 Switch Tray × 2 NVSwitch5 ASIC = 18 顆</text>
+    <text x="480" y="178" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#78350F">總雙向頻寬 130 TB/s · 全互聯 72 顆 B300 GPU</text>
+    <text x="480" y="196" text-anchor="middle" font-size="11" fill="#78350F">每 GPU aggregate 1.8 TB/s · rack bisection 130 TB/s</text>
+    <text x="480" y="216" text-anchor="middle" font-size="10" font-style="italic" fill="#6B7280">位置：NVL72 機櫃中段 Switch Tray，銅纜背板下行至 18 個 Compute Tray</text>
+    <text x="480" y="238" text-anchor="middle" font-size="10" fill="#92400E" font-weight="600">入口埠位置 →</text>
+  </g>
+
+  <!-- IB Spine (CENTER, above ConnectX) -->
+  <g id="ib-spine">
+    <rect x="900" y="115" width="240" height="140" rx="8" fill="#FAF5FF" stroke="#A855F7" stroke-width="2"/>
+    <text x="1020" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#6B21A8">Quantum-X800 IB</text>
+    <text x="1020" y="160" text-anchor="middle" font-size="11" fill="#4C1D95">144 埠 × 800 Gb/s</text>
+    <text x="1020" y="178" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#4C1D95">PHY: 224G PAM4 ×8</text>
+    <text x="1020" y="196" text-anchor="middle" font-size="11" fill="#4C1D95">跨機櫃 RDMA</text>
+    <text x="1020" y="216" text-anchor="middle" font-size="10" font-style="italic" fill="#6B7280">位置：ToR / Spine</text>
+    <text x="1020" y="238" text-anchor="middle" font-size="10" fill="#6B21A8" font-weight="600">↓ 連 ConnectX-8</text>
+  </g>
+
+  <!-- Spectrum-X (RIGHT, above PCIe-Switch / right edge) -->
+  <g id="spectrum-x">
+    <rect x="1160" y="115" width="260" height="140" rx="8" fill="#FAF5FF" stroke="#A855F7" stroke-width="2" stroke-dasharray="6 3"/>
+    <text x="1290" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#6B21A8">Spectrum-X (SN5600)</text>
+    <text x="1290" y="160" text-anchor="middle" font-size="11" fill="#4C1D95">64 埠 × 800 GbE</text>
+    <text x="1290" y="178" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#4C1D95">無損 RoCE 結構</text>
+    <text x="1290" y="196" text-anchor="middle" font-size="11" fill="#4C1D95">DPU 卸載 East-West</text>
+    <text x="1290" y="216" text-anchor="middle" font-size="10" font-style="italic" fill="#6B7280">位置：ToR (替代 IB)</text>
+    <text x="1290" y="238" text-anchor="middle" font-size="10" fill="#6B21A8" font-weight="600">↓ 連 BlueField-3</text>
+  </g>
+
+  <!-- ============ BAND B: Compute Tray ============ -->
+  <text x="20" y="285" font-size="13" font-weight="700" fill="#0F172A">② 計算節點層 (GB300 Compute Tray 1U)</text>
+
+  <rect x="60" y="295" width="1380" height="370" rx="12" fill="white" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="80" y="316" font-size="11" fill="#64748B" font-style="italic">內含：2 × Grace CPU + 4 × B300 GPU (= 2 個 GB300 Superchip) + ConnectX-8 NIC + BlueField-3 DPU + PCIe Switch (此圖示半盤：1 Superchip)</text>
+
+  <!-- Grace CPU -->
+  <g id="grace-cpu">
+    <rect x="80" y="395" width="160" height="210" rx="6" fill="url(#cpu-grad)" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="160" y="423" text-anchor="middle" font-size="14" font-weight="700" fill="white">Grace CPU</text>
+    <text x="160" y="443" text-anchor="middle" font-size="11" fill="#CBD5E1">72 × Arm</text>
+    <text x="160" y="459" text-anchor="middle" font-size="11" fill="#CBD5E1">Neoverse V2</text>
+    <text x="160" y="481" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#CBD5E1">LPDDR5X-8533</text>
+    <text x="160" y="497" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#CBD5E1">480 GB · 512 GB/s</text>
+    <text x="160" y="528" text-anchor="middle" font-size="10" fill="#94A3B8">主機 CPU</text>
+    <text x="160" y="546" text-anchor="middle" font-size="10" fill="#94A3B8">控制平面 / OS</text>
+    <text x="160" y="582" text-anchor="middle" font-size="9" font-style="italic" fill="#94A3B8">MCM 與 B300 共組</text>
+  </g>
+
+  <!-- B300 GPU #1 -->
+  <g id="gpu1">
+    <rect x="310" y="395" width="180" height="210" rx="6" fill="url(#gpu-grad)" stroke="#3F6212" stroke-width="1.5"/>
+    <text x="400" y="423" text-anchor="middle" font-size="14" font-weight="700" fill="white">Blackwell Ultra</text>
+    <text x="400" y="441" text-anchor="middle" font-size="13" font-weight="700" fill="white">B300 GPU #1</text>
+    <text x="400" y="463" text-anchor="middle" font-size="11" fill="white">2 × Reticle Die (4NP)</text>
+    <text x="400" y="483" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="white">HBM3e 288 GB</text>
+    <text x="400" y="499" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="white">8 TB/s 記憶體</text>
+    <text x="400" y="521" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="white">15 PFLOPS FP4</text>
+    <text x="400" y="547" text-anchor="middle" font-size="10" fill="#ECFCCB">18 NVLink5 ×100 GB/s</text>
+    <text x="400" y="563" text-anchor="middle" font-size="10" fill="#ECFCCB">= 1.8 TB/s 對外</text>
+    <text x="400" y="588" text-anchor="middle" font-size="9" font-style="italic" fill="#ECFCCB">TDP ~1400W · CoWoS-L</text>
+  </g>
+
+  <!-- B300 GPU #2 -->
+  <g id="gpu2">
+    <rect x="570" y="395" width="180" height="210" rx="6" fill="url(#gpu-grad)" stroke="#3F6212" stroke-width="1.5"/>
+    <text x="660" y="423" text-anchor="middle" font-size="14" font-weight="700" fill="white">Blackwell Ultra</text>
+    <text x="660" y="441" text-anchor="middle" font-size="13" font-weight="700" fill="white">B300 GPU #2</text>
+    <text x="660" y="463" text-anchor="middle" font-size="11" fill="white">2 × Reticle Die (4NP)</text>
+    <text x="660" y="483" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="white">HBM3e 288 GB</text>
+    <text x="660" y="499" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="white">8 TB/s 記憶體</text>
+    <text x="660" y="521" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="white">15 PFLOPS FP4</text>
+    <text x="660" y="547" text-anchor="middle" font-size="10" fill="#ECFCCB">18 NVLink5 ×100 GB/s</text>
+    <text x="660" y="563" text-anchor="middle" font-size="10" fill="#ECFCCB">= 1.8 TB/s 對外</text>
+    <text x="660" y="588" text-anchor="middle" font-size="9" font-style="italic" fill="#ECFCCB">與 Grace#2 配對</text>
+  </g>
+
+  <!-- ConnectX-8 NIC -->
+  <g id="cx8">
+    <rect x="830" y="395" width="170" height="95" rx="6" fill="#FFFBEB" stroke="#92400E" stroke-width="1.5"/>
+    <text x="915" y="418" text-anchor="middle" font-size="13" font-weight="700" fill="#78350F">ConnectX-8 NIC</text>
+    <text x="915" y="436" text-anchor="middle" font-size="10" fill="#78350F">800 Gb/s IB XDR</text>
+    <text x="915" y="452" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#78350F">PCIe Gen 6 x16 主機</text>
+    <text x="915" y="468" text-anchor="middle" font-size="9" fill="#78350F">內建 SHARPv3 / GPUDirect</text>
+    <text x="915" y="484" text-anchor="middle" font-size="9" font-style="italic" fill="#92400E">每 GPU 配 1 張</text>
+  </g>
+
+  <!-- BlueField-3 DPU -->
+  <g id="bf3">
+    <rect x="830" y="510" width="170" height="95" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5"/>
+    <text x="915" y="533" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">BlueField-3 DPU</text>
+    <text x="915" y="551" text-anchor="middle" font-size="10" fill="#1E40AF">400 Gb/s 網路卸載</text>
+    <text x="915" y="567" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#1E40AF">PCIe Gen 5 x16</text>
+    <text x="915" y="583" text-anchor="middle" font-size="9" fill="#1E40AF">16 × Arm A78 核心</text>
+    <text x="915" y="599" text-anchor="middle" font-size="9" font-style="italic" fill="#1E40AF">儲存／安全／管理</text>
+  </g>
+
+  <!-- PCIe Switch -->
+  <g id="pcie-sw">
+    <rect x="1080" y="395" width="170" height="210" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="1165" y="418" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">PCIe Gen 6 Switch</text>
+    <text x="1165" y="438" text-anchor="middle" font-size="10" fill="#1E40AF">Root Complex Fanout</text>
+    <text x="1165" y="458" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#1E40AF">x16 = 256 GB/s 雙向</text>
+    <text x="1165" y="474" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#1E40AF">每 lane 64 GT/s</text>
+    <text x="1165" y="500" text-anchor="middle" font-size="10" fill="#3B82F6" font-weight="600">承載協議：</text>
+    <text x="1165" y="518" text-anchor="middle" font-size="10" fill="#3B82F6">• CXL 3.0</text>
+    <text x="1165" y="534" text-anchor="middle" font-size="10" fill="#3B82F6">• NVMe-oF SSD</text>
+    <text x="1165" y="550" text-anchor="middle" font-size="10" fill="#3B82F6">• BMC 管理通道</text>
+    <text x="1165" y="568" text-anchor="middle" font-size="10" fill="#3B82F6">• 系統 boot/IPMI</text>
+    <text x="1165" y="592" text-anchor="middle" font-size="9" font-style="italic" fill="#3B82F6">位置：主機板</text>
+  </g>
+
+  <!-- ============ Inside-Band-B Connections ============ -->
+
+  <!-- Grace ↔ B300#1 : NVLink-C2C (RED) -->
+  <line x1="240" y1="500" x2="310" y2="500" stroke="#EF4444" stroke-width="4" marker-end="url(#arr-c2c)" marker-start="url(#arr-c2c)"/>
+  <rect x="244" y="475" width="62" height="36" fill="white" stroke="#EF4444" stroke-width="1" rx="4"/>
+  <text x="275" y="490" text-anchor="middle" font-size="9" font-weight="700" fill="#B91C1C">NVLink-C2C</text>
+  <text x="275" y="504" text-anchor="middle" font-size="9" font-family="ui-monospace,Menlo,monospace" fill="#B91C1C">900 GB/s</text>
+
+  <!-- B300#1 ↔ B300#2 : NVLink5 via NVSwitch (GOLD) -->
+  <line x1="490" y1="500" x2="570" y2="500" stroke="#F59E0B" stroke-width="4" marker-end="url(#arr-nvlink)" marker-start="url(#arr-nvlink)"/>
+  <rect x="498" y="475" width="64" height="36" fill="white" stroke="#F59E0B" stroke-width="1" rx="4"/>
+  <text x="530" y="490" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">NVLink5</text>
+  <text x="530" y="504" text-anchor="middle" font-size="9" font-family="ui-monospace,Menlo,monospace" fill="#92400E">via NVSw</text>
+
+  <!-- B300#2 ↔ PCIe Switch : routed UNDER components (BLUE) -->
+  <path d="M 660 605 L 660 635 L 1165 635 L 1165 605" stroke="#3B82F6" stroke-width="3" fill="none" marker-end="url(#arr-pcie)" marker-start="url(#arr-pcie)"/>
+  <rect x="870" y="620" width="120" height="32" fill="white" stroke="#3B82F6" stroke-width="1" rx="4"/>
+  <text x="930" y="634" text-anchor="middle" font-size="10" font-weight="700" fill="#1E40AF">PCIe Gen 6 x16</text>
+  <text x="930" y="646" text-anchor="middle" font-size="9" font-family="ui-monospace,Menlo,monospace" fill="#1E40AF">256 GB/s 雙向</text>
+
+  <!-- ConnectX-8 ↔ PCIe Switch : short (BLUE) -->
+  <line x1="1000" y1="440" x2="1080" y2="440" stroke="#3B82F6" stroke-width="3" marker-end="url(#arr-pcie)" marker-start="url(#arr-pcie)"/>
+  <rect x="1010" y="420" width="60" height="18" fill="white" stroke="#3B82F6" stroke-width="1" rx="3"/>
+  <text x="1040" y="433" text-anchor="middle" font-size="9" font-family="ui-monospace,Menlo,monospace" fill="#1E40AF">PCIe6 x16</text>
+
+  <!-- BlueField-3 ↔ PCIe Switch : short (BLUE) -->
+  <line x1="1000" y1="555" x2="1080" y2="555" stroke="#3B82F6" stroke-width="3" marker-end="url(#arr-pcie)" marker-start="url(#arr-pcie)"/>
+  <rect x="1010" y="535" width="60" height="18" fill="white" stroke="#3B82F6" stroke-width="1" rx="3"/>
+  <text x="1040" y="548" text-anchor="middle" font-size="9" font-family="ui-monospace,Menlo,monospace" fill="#1E40AF">PCIe5 x16</text>
+
+  <!-- ============ Up-routes: Band B → Band A (no crossings) ============ -->
+
+  <!-- B300#1 → NVLink Switch (vertical straight, GOLD) -->
+  <line x1="400" y1="395" x2="400" y2="255" stroke="#F59E0B" stroke-width="4" marker-end="url(#arr-nvlink)"/>
+  <rect x="338" y="332" width="124" height="36" fill="white" stroke="#F59E0B" stroke-width="1" rx="4"/>
+  <text x="400" y="346" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">NVLink5 ×18 link</text>
+  <text x="400" y="360" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#92400E">1.8 TB/s per GPU</text>
+
+  <!-- B300#2 → NVLink Switch (vertical straight, GOLD) -->
+  <line x1="660" y1="395" x2="660" y2="255" stroke="#F59E0B" stroke-width="4" marker-end="url(#arr-nvlink)"/>
+  <rect x="598" y="332" width="124" height="36" fill="white" stroke="#F59E0B" stroke-width="1" rx="4"/>
+  <text x="660" y="346" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">NVLink5 ×18 link</text>
+  <text x="660" y="360" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#92400E">1.8 TB/s per GPU</text>
+
+  <!-- ConnectX-8 → IB Spine (vertical straight, PURPLE) -->
+  <line x1="915" y1="395" x2="915" y2="255" stroke="#A855F7" stroke-width="3" marker-end="url(#arr-ib)"/>
+  <rect x="850" y="332" width="130" height="36" fill="white" stroke="#A855F7" stroke-width="1" rx="4"/>
+  <text x="915" y="346" text-anchor="middle" font-size="10" font-weight="700" fill="#6B21A8">InfiniBand XDR</text>
+  <text x="915" y="360" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#6B21A8">800 Gb/s · 8 SerDes</text>
+
+  <!-- BlueField-3 → Spectrum-X (right-side U-route, PURPLE DASHED) -->
+  <path d="M 1000 555 L 1040 555 L 1040 340 L 1290 340 L 1290 255" stroke="#A855F7" stroke-width="2.5" stroke-dasharray="6 3" fill="none" marker-end="url(#arr-ib)"/>
+  <rect x="1140" y="322" width="120" height="36" fill="white" stroke="#A855F7" stroke-width="1" rx="4"/>
+  <text x="1200" y="336" text-anchor="middle" font-size="10" font-weight="700" fill="#6B21A8">Spectrum-X RoCE</text>
+  <text x="1200" y="350" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#6B21A8">400 GbE 卸載</text>
+
+  <!-- ============ BAND C: Physical Layer ============ -->
+  <text x="20" y="694" font-size="13" font-weight="700" fill="#0F172A">③ 晶片封裝 / 物理層 (224G PAM4 SerDes + CoWoS-L)</text>
+
+  <rect x="60" y="706" width="1380" height="125" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- SerDes IP block -->
+  <g id="serdes">
+    <rect x="80" y="722" width="420" height="100" rx="6" fill="white" stroke="#6B7280" stroke-width="1.5"/>
+    <text x="290" y="744" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">224G PAM4 SerDes IP</text>
+    <text x="290" y="762" text-anchor="middle" font-size="10" fill="#4B5563">每 lane 224 Gbps (112 GBaud × PAM-4)</text>
+    <text x="290" y="778" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#4B5563">FEC: KP4 RS(544,514) · BER &lt; 1e-15</text>
+    <text x="290" y="796" text-anchor="middle" font-size="10" fill="#4B5563">同一 PHY 承載 NVLink5 / PCIe6 / 800GbE / IB-XDR</text>
+    <text x="290" y="814" text-anchor="middle" font-size="9" font-style="italic" fill="#6B7280">位置：IO Die / Chiplet 邊緣</text>
+  </g>
+
+  <!-- Protocols on SerDes -->
+  <g id="protocols">
+    <rect x="525" y="722" width="420" height="100" rx="6" fill="white" stroke="#6B7280" stroke-width="1.5"/>
+    <text x="735" y="744" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">上層協議 (共用 SerDes PHY)</text>
+    <rect x="545" y="754" width="14" height="14" fill="#F59E0B"/>
+    <text x="567" y="766" font-size="11" font-weight="700" fill="#92400E">NVLink 5</text>
+    <text x="650" y="766" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#4B5563">200 Gbps PAM4 · 2 lane/dir · 100 GB/s</text>
+    <rect x="545" y="774" width="14" height="14" fill="#3B82F6"/>
+    <text x="567" y="786" font-size="11" font-weight="700" fill="#1E40AF">PCIe Gen 6</text>
+    <text x="650" y="786" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#4B5563">64 GT/s · x16 = 256 GB/s</text>
+    <rect x="545" y="794" width="14" height="14" fill="#A855F7"/>
+    <text x="567" y="806" font-size="11" font-weight="700" fill="#6B21A8">IB-XDR / 800GbE</text>
+    <text x="685" y="806" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#4B5563">8 × 100 Gb/s = 800 Gb/s</text>
+    <text x="735" y="820" text-anchor="middle" font-size="9" font-style="italic" fill="#6B7280">同電氣／PHY ‧ Link/MAC 各異</text>
+  </g>
+
+  <!-- NVLink-C2C close-up -->
+  <g id="c2c-detail">
+    <rect x="970" y="722" width="450" height="100" rx="6" fill="white" stroke="#EF4444" stroke-width="1.5"/>
+    <text x="1195" y="744" text-anchor="middle" font-size="13" font-weight="700" fill="#B91C1C">NVLink-C2C (Chip-to-Chip)</text>
+    <text x="1195" y="762" text-anchor="middle" font-size="10" fill="#7F1D1D">非 SerDes，採 die-to-die 並行短距介面 (~1 mm)</text>
+    <text x="1195" y="780" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace" fill="#7F1D1D">900 GB/s 雙向 · 5× PCIe5 能效</text>
+    <text x="1195" y="798" text-anchor="middle" font-size="10" fill="#7F1D1D">提供記憶體一致性 (cache coherent address space)</text>
+    <text x="1195" y="816" text-anchor="middle" font-size="9" font-style="italic" fill="#EF4444">位置：CoWoS-L 封裝內，Grace ↔ Blackwell Ultra die</text>
+  </g>
+
+  <!-- ============ BAND D: Legend + Specs ============ -->
+  <text x="20" y="858" font-size="13" font-weight="700" fill="#0F172A">④ 線型圖例 與 GB300 規格速查</text>
+
+  <!-- Legend -->
+  <rect x="60" y="870" width="620" height="140" rx="8" fill="white" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="80" y="892" font-size="12" font-weight="700" fill="#0F172A">線型圖例</text>
+
+  <line x1="80" y1="912" x2="135" y2="912" stroke="#F59E0B" stroke-width="4" marker-end="url(#arr-nvlink)"/>
+  <text x="148" y="916" font-size="11" fill="#0F172A">NVLink 5 / NVSwitch 通道 — 100 GB/s/link</text>
+
+  <line x1="80" y1="935" x2="135" y2="935" stroke="#EF4444" stroke-width="4" marker-end="url(#arr-c2c)"/>
+  <text x="148" y="939" font-size="11" fill="#0F172A">NVLink-C2C — 900 GB/s 一致性記憶體 (die-to-die)</text>
+
+  <line x1="80" y1="958" x2="135" y2="958" stroke="#3B82F6" stroke-width="3" marker-end="url(#arr-pcie)"/>
+  <text x="148" y="962" font-size="11" fill="#0F172A">PCIe Gen 5/6 — 主機介面 (CPU/GPU/NIC/SSD)</text>
+
+  <line x1="80" y1="981" x2="135" y2="981" stroke="#A855F7" stroke-width="3" marker-end="url(#arr-ib)"/>
+  <text x="148" y="985" font-size="11" fill="#0F172A">InfiniBand XDR / 800GbE — 跨節點網路</text>
+
+  <line x1="400" y1="981" x2="455" y2="981" stroke="#A855F7" stroke-width="2.5" stroke-dasharray="6 3" marker-end="url(#arr-ib)"/>
+  <text x="468" y="985" font-size="11" fill="#0F172A">Spectrum-X RoCE (DPU 卸載)</text>
+
+  <!-- Spec sheet -->
+  <rect x="700" y="870" width="740" height="140" rx="8" fill="white" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="720" y="892" font-size="12" font-weight="700" fill="#0F172A">規格速查 — Blackwell Ultra (GB300 NVL72)</text>
+
+  <text x="720" y="913" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#0F172A"><tspan font-weight="700" fill="#3F6212">B300 GPU   </tspan>HBM3e 288 GB · 8 TB/s · 15 PFLOPS FP4 · TDP 1400W</text>
+  <text x="720" y="931" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#0F172A"><tspan font-weight="700" fill="#92400E">NVLink 5   </tspan>18 link/GPU · 100 GB/s/link · 1.8 TB/s 總 · 224G PAM4</text>
+  <text x="720" y="949" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#0F172A"><tspan font-weight="700" fill="#92400E">NVSwitch 5 </tspan>18 ASIC/rack · 130 TB/s 全互聯 · NVL72=72 GPU</text>
+  <text x="720" y="967" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#0F172A"><tspan font-weight="700" fill="#B91C1C">NVLink-C2C </tspan>900 GB/s · 一致性 · 5× PCIe5 能效 · Grace↔B300</text>
+  <text x="720" y="985" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#0F172A"><tspan font-weight="700" fill="#1E40AF">PCIe Gen 6 </tspan>64 GT/s/lane · x16=256 GB/s 雙向 · FLIT · CXL 3.0</text>
+  <text x="720" y="1003" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#0F172A"><tspan font-weight="700" fill="#6B21A8">Network    </tspan>ConnectX-8 800 Gb/s IB · BlueField-3 400 GbE · 224G PAM4 PHY</text>
+
+  <!-- Rack totals box -->
+  <rect x="60" y="1014" width="1380" height="0" fill="none"/>
+</svg>
