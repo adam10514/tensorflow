@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>NVIDIA 互連技術深度解析</title>
+<style>
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm 16mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "WenQuanYi Zen Hei", sans-serif;
+    font-size: 9pt;
+    color: #64748B;
+  }
+  @bottom-left {
+    content: "NVIDIA Interconnect & SI Training";
+    font-family: "WenQuanYi Zen Hei", sans-serif;
+    font-size: 9pt;
+    color: #64748B;
+  }
+}
+body {
+  font-family: "WenQuanYi Zen Hei", "Noto Sans CJK TC", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.6;
+  color: #0F172A;
+}
+h1.cover-title {
+  font-size: 28pt;
+  font-weight: 700;
+  color: #0F172A;
+  margin-top: 60mm;
+  text-align: center;
+  border: none;
+}
+.cover-sub {
+  text-align: center;
+  font-size: 13pt;
+  color: #64748B;
+  margin-top: 6mm;
+}
+.cover-meta {
+  text-align: center;
+  font-size: 10pt;
+  color: #94A3B8;
+  margin-top: 40mm;
+}
+.cover-band {
+  margin-top: 12mm;
+  padding: 8mm 10mm;
+  background: linear-gradient(90deg, #76B900 0%, #4D7C0F 100%);
+  color: white;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 11pt;
+  line-height: 1.5;
+}
+h1 {
+  font-size: 20pt;
+  font-weight: 700;
+  color: #0F172A;
+  border-bottom: 3px solid #76B900;
+  padding-bottom: 4px;
+  margin-top: 14mm;
+  margin-bottom: 6mm;
+  page-break-after: avoid;
+}
+h2 {
+  font-size: 15pt;
+  font-weight: 700;
+  color: #0F172A;
+  margin-top: 9mm;
+  margin-bottom: 3mm;
+  page-break-after: avoid;
+}
+h3 {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #1E40AF;
+  margin-top: 6mm;
+  margin-bottom: 2mm;
+  page-break-after: avoid;
+}
+h4 {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #92400E;
+  margin-top: 4mm;
+  margin-bottom: 1mm;
+  page-break-after: avoid;
+}
+p { margin: 0 0 3mm 0; text-align: justify; }
+ul, ol { margin: 1mm 0 3mm 0; padding-left: 7mm; }
+li { margin: 0.8mm 0; }
+.tip {
+  background: #ECFDF5;
+  border-left: 4px solid #16A34A;
+  padding: 3mm 4mm;
+  margin: 3mm 0;
+  border-radius: 0 4px 4px 0;
+}
+.tip strong { color: #15803D; }
+.warn {
+  background: #FFFBEB;
+  border-left: 4px solid #F59E0B;
+  padding: 3mm 4mm;
+  margin: 3mm 0;
+  border-radius: 0 4px 4px 0;
+}
+.warn strong { color: #92400E; }
+.callout {
+  background: #EFF6FF;
+  border-left: 4px solid #2563EB;
+  padding: 3mm 4mm;
+  margin: 3mm 0;
+  border-radius: 0 4px 4px 0;
+}
+.callout strong { color: #1D4ED8; }
+.muted {
+  color: #64748B;
+  font-size: 9.5pt;
+  font-style: italic;
+}
+code, .mono {
+  font-family: "DejaVu Sans Mono", "WenQuanYi Zen Hei Mono", monospace;
+  font-size: 9.5pt;
+  background: #F1F5F9;
+  padding: 0.5mm 1.5mm;
+  border-radius: 3px;
+  color: #0F172A;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3mm 0;
+  font-size: 9.5pt;
+}
+th, td {
+  border: 1px solid #CBD5E1;
+  padding: 1.5mm 3mm;
+  text-align: left;
+}
+th {
+  background: #F1F5F9;
+  font-weight: 700;
+  color: #0F172A;
+}
+.diagram {
+  margin: 6mm 0;
+  page-break-inside: avoid;
+  text-align: center;
+}
+.diagram img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  border: 1px solid #CBD5E1;
+  border-radius: 4px;
+}
+.caption {
+  margin-top: 2mm;
+  font-size: 9pt;
+  color: #64748B;
+  font-style: italic;
+  text-align: center;
+}
+.page-break { page-break-before: always; }
+.kbd {
+  font-family: "DejaVu Sans Mono", monospace;
+  background: #1E293B;
+  color: #ECFCCB;
+  padding: 0.5mm 2mm;
+  border-radius: 3px;
+  font-size: 9.5pt;
+}
+.tag-nvlink { background: #FEF3C7; color: #92400E; padding: 0.3mm 2mm; border-radius: 3px; font-weight: 700; font-size: 9.5pt;}
+.tag-c2c { background: #FEE2E2; color: #B91C1C; padding: 0.3mm 2mm; border-radius: 3px; font-weight: 700; font-size: 9.5pt;}
+.tag-pcie { background: #DBEAFE; color: #1E40AF; padding: 0.3mm 2mm; border-radius: 3px; font-weight: 700; font-size: 9.5pt;}
+.tag-ib { background: #F3E8FF; color: #6B21A8; padding: 0.3mm 2mm; border-radius: 3px; font-weight: 700; font-size: 9.5pt;}
+.tag-serdes { background: #E5E7EB; color: #374151; padding: 0.3mm 2mm; border-radius: 3px; font-weight: 700; font-size: 9.5pt;}
+.formula {
+  background: #FAFAFA;
+  border: 1px solid #E5E7EB;
+  padding: 3mm 4mm;
+  margin: 3mm 0;
+  border-radius: 4px;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 10pt;
+}
+.tldr {
+  background: #FFFBEB;
+  border: 2px solid #F59E0B;
+  border-radius: 6px;
+  padding: 4mm 5mm;
+  margin: 4mm 0;
+}
+.tldr-title {
+  font-weight: 700;
+  color: #92400E;
+  font-size: 11pt;
+  margin-bottom: 2mm;
+}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<h1 class="cover-title">NVIDIA 互連技術深度解析</h1>
+<div class="cover-sub">從機房到電子 — GB300 NVL72 與 SerDes 信號完整性</div>
+
+<div class="cover-band">
+  本文用兩張圖把 NVIDIA AI 工廠的傳輸技術從「整個機櫃」拆解到「晶片內部的電氣訊號」<br>
+  — 適合所有想搞懂為什麼 AI 模型能訓練那麼快的人
+</div>
+
+<div class="cover-meta">
+  Blackwell Ultra 世代 (GB300 NVL72) · NVLink 5 · NVSwitch 5 · NVLink-C2C<br>
+  PCIe Gen 5/6 · 224G PAM4 SerDes · InfiniBand XDR · Spectrum-X<br>
+  ConnectX-8 · BlueField-3
+</div>
+
+<!-- ============ PREFACE ============ -->
+<div class="page-break"></div>
+
+<h1>序章：為什麼這件事重要</h1>
+
+<p>當我們聽到 ChatGPT、Claude 這類 AI，背後跑的是<strong>數千張 GPU 串連起來的「AI 工廠」</strong>。GPU 之間「聊天」的速度，直接決定了訓練一個前沿模型要花 3 天還是 30 天 —— 也決定了電費要燒掉 100 萬美元還是 1000 萬美元。</p>
+
+<p>NVIDIA 之所以在 AI 算力上領先，硬體上的關鍵<strong>不只是 GPU 本身有多強</strong>，而是它有一整套「讓 GPU 互相對話的高速網路」。這套網路包含了 NVLink、NVSwitch、NVLink-C2C、PCIe、SerDes、InfiniBand、Spectrum-X 等多種協議，每種都有自己的位置、速度和用途。</p>
+
+<div class="tldr">
+  <div class="tldr-title">一句話總結</div>
+  本文的兩張圖告訴你：<br>
+  <strong>(1) 主圖</strong>：在一台 GB300 NVL72 機櫃裡，這些技術各放在哪、跑多快、連什麼。<br>
+  <strong>(2) SI 訓練圖</strong>：這些「線」在物理層上是怎麼工作的、為什麼能跑 200 Gbps、工程師怎麼確保訊號不會壞掉。
+</div>
+
+<h2>讀懂這兩張圖你會獲得什麼</h2>
+<ul>
+  <li>看到 NVIDIA 新聞稿提到 <span class="mono">NVL72</span>、<span class="mono">1.8 TB/s NVLink</span>、<span class="mono">224G PAM4</span> 知道它在說什麼</li>
+  <li>理解 <strong>GPU↔GPU、GPU↔CPU、Rack↔Rack</strong> 為何要用不同技術</li>
+  <li>知道 <strong>InfiniBand vs NVLink vs Ethernet</strong> 各扮演什麼角色</li>
+  <li>理解 SerDes 為什麼是現代高速通訊的「物理層共同語言」</li>
+  <li>看懂工程師討論 <strong>insertion loss、eye diagram、FEC budget</strong> 在講什麼</li>
+</ul>
+
+<!-- ============ PART 1: MAIN DIAGRAM ============ -->
+<div class="page-break"></div>
+
+<h1>第一部分：GB300 NVL72 互連技術圖</h1>
+
+<div class="diagram">
+  <img src="/home/user/tensorflow/out/nvidia-interconnect.svg" alt="NVIDIA GB300 NVL72 Interconnect Diagram"/>
+  <div class="caption">圖 1：NVIDIA Blackwell Ultra (GB300 NVL72) 互連技術全景圖。從上到下分四層：機櫃/多節點層、計算節點層、晶片封裝/物理層、規格圖例。</div>
+</div>
+
+<h2>1.1 一個比喻：為什麼需要這麼複雜？</h2>
+
+<p>想像你在組一個<strong>「巨型大腦」</strong>：</p>
+<ul>
+  <li>一顆 <strong>B300 GPU</strong> = 一個天才科學家的腦袋（自帶 288 GB 的記憶力）</li>
+  <li>一個機櫃 <strong>NVL72</strong> = 72 個天才坐在同一個會議室（總算力 1.1 ExaFLOPS FP4）</li>
+  <li>多個機櫃合起來 = 整棟研究大樓（SuperPOD）</li>
+</ul>
+
+<p>這些天才隨時要把白板上的計算結果丟給彼此。問題是：</p>
+<ul>
+  <li>白板太大（HBM 記憶體 288 GB）</li>
+  <li>結果太多（每秒要傳 1.8 兆位元組）</li>
+  <li>桌子只有那麼大</li>
+</ul>
+
+<p>所以 NVIDIA 設計了<strong>四層</strong>通訊機制，每一層用不同技術解決不同距離、不同速度需求的問題。</p>
+
+<h2>1.2 第一層：機櫃 / 多節點層 — 「會議室之間的對講機」</h2>
+
+<p>當你的 AI 模型大到一個機櫃裝不下，就需要把多個 NVL72 機櫃串起來。這層有三條獨立的「對講機網路」<strong>同時存在</strong>，各做各的事：</p>
+
+<h3>① NVLink Switch System（5 代 NVSwitch）<span class="tag-nvlink">金色</span></h3>
+<ul>
+  <li><strong>位置</strong>：機櫃中段的 Switch Tray</li>
+  <li><strong>規格</strong>：每個機櫃裝 9 個 Switch Tray，總共 18 顆 NVSwitch5 晶片</li>
+  <li><strong>頻寬</strong>：130 TB/s — 注意這是「機櫃內 72 顆 GPU 全互聯」的總頻寬</li>
+  <li><strong>角色</strong>：NVIDIA 最獨家的技術，把整個 NVL72 機櫃變成一台「巨型 GPU」</li>
+</ul>
+<div class="tip">
+  <strong>比喻：</strong>72 個人開會，每個人都有專線可以一對一通話，不需要排隊也不會干擾。AMD 和 Intel 都<strong>沒有</strong>這層級的技術 —— 這是 NVIDIA 護城河的核心之一。
+</div>
+
+<h3>② Quantum-X800 InfiniBand<span class="tag-ib">紫色實線</span></h3>
+<ul>
+  <li><strong>位置</strong>：機櫃頂部（ToR，Top of Rack）</li>
+  <li><strong>規格</strong>：144 埠 × 800 Gb/s（單埠相當於 80 條 10G 乙太網）</li>
+  <li><strong>用途</strong>：跨機櫃時用 —— NVL72 連到另一個 NVL72。SuperPOD 規模時必備。</li>
+  <li><strong>物理層</strong>：224G PAM4 SerDes × 8 lanes（看到了嗎？跟 NVLink 用同一種底層技術，但跑不同協議）</li>
+</ul>
+
+<h3>③ Spectrum-X 乙太網（SN5600）<span class="tag-ib">紫色虛線</span></h3>
+<ul>
+  <li><strong>位置</strong>：ToR</li>
+  <li><strong>規格</strong>：64 埠 × 800 GbE</li>
+  <li><strong>用途</strong>：給「多租戶」（不同客戶共用同一座 GPU 雲）使用的隔離網路</li>
+  <li>跟 InfiniBand <strong>二擇一</strong>：傳統 HPC / AI 工廠選 IB，雲端供應商選 Spectrum-X</li>
+</ul>
+
+<div class="callout">
+  <strong>關鍵差異：</strong>NVLink 跑「會議室內」（機櫃內 GPU↔GPU），InfiniBand/Ethernet 跑「會議室外」（機櫃↔機櫃）。<strong>NVLink 比 InfiniBand 快 18 倍</strong>，但只在自家機櫃內生效。
+</div>
+
+<div class="page-break"></div>
+
+<h2>1.3 第二層：計算節點層 — 「會議室內部」</h2>
+
+<p>一個 <strong>Compute Tray</strong>（1U 高的伺服器盤）裡裝著：</p>
+<ul>
+  <li>2 個 <strong>Grace CPU</strong>（每顆 72 核 Arm Neoverse V2）</li>
+  <li>4 個 <strong>B300 GPU</strong>（圖中畫 2 個是「半盤」，即 1 個 GB300 Superchip）</li>
+  <li>ConnectX-8 NIC、BlueField-3 DPU、PCIe Switch 各若干</li>
+</ul>
+
+<h3>B300 GPU（Blackwell Ultra）規格速覽</h3>
+<table>
+  <tr><th>項目</th><th>規格</th><th>對比</th></tr>
+  <tr><td>記憶體</td><td>HBM3e 288 GB</td><td>比 B200 多 50%（B200 為 192 GB）</td></tr>
+  <tr><td>記憶體頻寬</td><td>8 TB/s</td><td>= 約 8000 條 1Gbps 乙太網</td></tr>
+  <tr><td>AI 算力</td><td>15 PFLOPS FP4</td><td>比 B200 多 50%（B200 為 10 PFLOPS）</td></tr>
+  <tr><td>功耗</td><td>1400 W</td><td>約 14 顆 100W 家用電鍋</td></tr>
+  <tr><td>NVLink 對外</td><td>1.8 TB/s</td><td>18 條 ports × 100 GB/s</td></tr>
+</table>
+
+<h3>節點內各種連線（按速度由快到慢排序）</h3>
+
+<h4>① NVLink-C2C <span class="tag-c2c">紅線</span> — 900 GB/s（Grace ↔ B300）</h4>
+<ul>
+  <li><strong>連接</strong>：Grace CPU 和 B300 GPU 之間（同一個 Superchip 內）</li>
+  <li><strong>特殊處</strong>：這不是 SerDes，是 die-to-die 並行短距介面（只跨 ~1 mm）</li>
+  <li><strong>為什麼這麼快</strong>：CPU 和 GPU 共享同一個記憶體位址空間，省下「複製資料」的時間</li>
+  <li><strong>能效</strong>：是 PCIe 5 的 5 倍（每傳 1 GB 用的電比 PCIe 5 少 80%）</li>
+</ul>
+
+<h4>② NVLink 5 <span class="tag-nvlink">金線</span> — 每 GPU 1.8 TB/s</h4>
+<ul>
+  <li><strong>連接</strong>：B300 GPU ↔ NVLink Switch（透過 Switch 再到其他 GPU）</li>
+  <li><strong>規格</strong>：每顆 B300 有 18 條 NVLink 通道，每條 100 GB/s 雙向</li>
+  <li><strong>底層</strong>：200 Gbps PAM4 SerDes × 2 lane/方向 = 400 Gb/s 單向 = 100 GB/s 雙向</li>
+</ul>
+<div class="tip">
+  <strong>比喻：</strong>每個科學家有 18 條獨立電話線，可以同時跟 18 個人講話，總對外頻寬 1.8 TB/s。這 18 條每條連到不同的 NVSwitch，所以即使有兩個 GPU 對話爆量，也不會卡住其他 70 個。
+</div>
+
+<h4>③ PCIe Gen 6 <span class="tag-pcie">藍線</span> — 每條 256 GB/s</h4>
+<ul>
+  <li><strong>連接</strong>：GPU ↔ PCIe Switch ↔ NIC / DPU / SSD / 管理通道</li>
+  <li><strong>規格</strong>：64 GT/s 每 lane × 16 lane = 256 GB/s 雙向</li>
+  <li><strong>跟 NVLink 比</strong>：慢約 7 倍，但是<strong>業界標準</strong>，所有 NIC、SSD、加速卡都會用</li>
+  <li><strong>承載</strong>：CXL 3.0 記憶體擴展、NVMe-oF 儲存、BMC 管理</li>
+</ul>
+
+<h4>④ ConnectX-8 NIC — 800 Gb/s InfiniBand</h4>
+<ul>
+  <li>每顆 GPU 配 1 張，用 PCIe Gen 6 x16 接到 PCIe Switch</li>
+  <li>內建 <strong>GPUDirect</strong>：GPU 可以「不經過 CPU」直接送資料到網路</li>
+  <li>內建 <strong>SHARPv3</strong>：在網卡內就做 AllReduce 等集合運算 —— 訓練 AI 必備加速</li>
+</ul>
+
+<h4>⑤ BlueField-3 DPU — 400 Gb/s</h4>
+<ul>
+  <li>16 顆 Arm A78 核心 + 400 GbE 連 Spectrum-X</li>
+  <li>把儲存、加密、虛擬化的負擔從 CPU 卸下來</li>
+  <li>雲端供應商最愛 —— 可以幫客戶做隔離、計量、安全</li>
+</ul>
+
+<div class="page-break"></div>
+
+<h2>1.4 第三層：晶片封裝 / 物理層 — 「電線本身」</h2>
+
+<p>這層回答一個關鍵問題：上面那些「線」實際上是什麼東西？</p>
+
+<h3>224G PAM4 SerDes <span class="tag-serdes">灰色</span></h3>
+
+<p><strong>名詞解釋：</strong></p>
+<ul>
+  <li><strong>SerDes</strong> = SERializer / DESerializer（並行轉序列、序列轉並行）</li>
+  <li><strong>PAM4</strong> = Pulse Amplitude Modulation, 4 levels（4 電位調變）</li>
+  <li><strong>224G</strong> = 每條 lane 每秒傳 224 Gbps</li>
+</ul>
+
+<h3>為什麼是 PAM4 而不是傳統 NRZ？</h3>
+<table>
+  <tr><th></th><th>NRZ（傳統）</th><th>PAM4（現代）</th></tr>
+  <tr><td>電位</td><td>0 / 1 兩階</td><td>-3 / -1 / +1 / +3 四階</td></tr>
+  <tr><td>每個訊號攜帶</td><td>1 bit</td><td>2 bit</td></tr>
+  <tr><td>同頻寬下速度</td><td>1×</td><td>2×</td></tr>
+  <tr><td>抗雜訊能力</td><td>強</td><td>弱（電位差只剩 1/3）</td></tr>
+  <tr><td>需要 FEC？</td><td>不一定</td><td>必須</td></tr>
+</table>
+
+<div class="warn">
+  <strong>驚人的事實：</strong>NVLink 5（100 GB/s）、PCIe Gen 6（256 GB/s）、InfiniBand XDR（800 Gb/s）、800GbE 全部跑在「<strong>同一種</strong>」224G PAM4 SerDes 物理層上。差別只在上層的協議堆疊（封包格式、流控、錯誤更正）。<br><br>
+  這是為什麼 NVIDIA、Broadcom、Marvell 等公司大筆投資 SerDes IP —— 它是現代資料中心的「通用底層」。
+</div>
+
+<h3>NVLink-C2C <span class="tag-c2c">紅色，特殊例外</span></h3>
+<ul>
+  <li>它「<strong>不是</strong>」SerDes，是 die-to-die 並行介面</li>
+  <li>因為只跨 1 mm 距離，可以用更寬、更慢的並行匯流排（不需要 SerDes 的高速序列轉換）</li>
+  <li>結果：省電 5×、低延遲、提供記憶體一致性（cache coherent address space）</li>
+</ul>
+
+<h2>1.5 規格速查總覽</h2>
+
+<table>
+  <tr><th>技術</th><th>主要頻寬</th><th>位置</th><th>用途</th></tr>
+  <tr><td><span class="tag-nvlink">NVLink 5</span></td><td>100 GB/s/link · 1.8 TB/s 每 GPU</td><td>節點內 + 機櫃內</td><td>GPU ↔ GPU</td></tr>
+  <tr><td><span class="tag-nvlink">NVSwitch 5</span></td><td>機櫃 bisection 130 TB/s</td><td>機櫃中段</td><td>72 GPU 全互聯</td></tr>
+  <tr><td><span class="tag-c2c">NVLink-C2C</span></td><td>900 GB/s</td><td>Superchip 封裝內</td><td>Grace ↔ B300</td></tr>
+  <tr><td><span class="tag-pcie">PCIe Gen 6</span></td><td>256 GB/s (x16)</td><td>主機板</td><td>CPU/GPU ↔ NIC/SSD</td></tr>
+  <tr><td><span class="tag-ib">IB XDR</span></td><td>800 Gb/s/port</td><td>機櫃頂 ToR</td><td>跨機櫃 RDMA</td></tr>
+  <tr><td><span class="tag-ib">Spectrum-X</span></td><td>800 GbE</td><td>機櫃頂 ToR</td><td>多租戶雲端</td></tr>
+  <tr><td><span class="tag-serdes">SerDes</span></td><td>224 Gbps/lane</td><td>IO Die 邊緣</td><td>所有高速協議共用 PHY</td></tr>
+</table>
+
+<!-- ============ PART 2: SI DIAGRAM ============ -->
+<div class="page-break"></div>
+
+<h1>第二部分：NVLink SerDes Signal Integrity 訓練圖</h1>
+
+<div class="diagram">
+  <img src="/home/user/tensorflow/out/nvlink-serdes-si.svg" alt="NVLink SerDes SI Training Diagram"/>
+  <div class="caption">圖 2：NVLink 5 SerDes 通道特性化流程。上方是實體通道 9 段拆解，中段是 5 階段 SI 訓練流程，下方是 RX 端眼圖與 Link Budget。</div>
+</div>
+
+<h2>2.1 為什麼要做 SI 分析？一個比喻</h2>
+
+<p>想像你在演唱會用麥克風唱歌：</p>
+<ul>
+  <li><strong>麥克風</strong> = TX（發送端 SerDes）</li>
+  <li><strong>喇叭</strong> = RX（接收端 SerDes）</li>
+  <li><strong>中間的線路</strong> = 「通道」（package + PCB + cable）</li>
+</ul>
+
+<p>如果通道有問題，你的聲音會：</p>
+<ul>
+  <li>變小（<strong>loss</strong>，損耗）</li>
+  <li>變糊（<strong>dispersion</strong>，色散）</li>
+  <li>變回音（<strong>reflection</strong>，反射）</li>
+</ul>
+
+<div class="warn">
+  <strong>關鍵事實：</strong>200 Gbps PAM4 訊號每 <span class="mono">8.9 皮秒</span>（10⁻¹² 秒）就要切換一次電位。光在這時間內只走 <strong>2.6 mm</strong>。在這麼短的時間尺度下，<strong>連電線上的一個小凹陷都會讓訊號出錯</strong>。<br><br>
+  SI（Signal Integrity，信號完整性）訓練就是<strong>檢查、量測、補償</strong>這條通道，確保訊號到 RX 端還能被正確解讀。
+</div>
+
+<h2>2.2 受測通道：訊號要跑過多少關卡？</h2>
+
+<p>NVLink 5 的訊號從 GPU 跑到 NVSwitch，要經過 <strong>9 段不同物理介質</strong>（圖 2 上方）：</p>
+
+<table>
+  <tr><th>段</th><th>介質</th><th>大約損耗 @ 56 GHz</th></tr>
+  <tr><td>1</td><td>TX SerDes（B300 IO die）</td><td>—（訊號源）</td></tr>
+  <tr><td>2</td><td>Package（CoWoS-L 封裝基板）</td><td>~3 dB</td></tr>
+  <tr><td>3</td><td>PCB Trace（Megtron-7，4 inch）</td><td>~8 dB</td></tr>
+  <tr><td>4</td><td>Connector（背板連接器）</td><td>~2 dB + 反射</td></tr>
+  <tr><td>5</td><td>Copper Cable（~1 m twinax 雙絞銅纜）</td><td><strong>~14 dB（最大損耗源）</strong></td></tr>
+  <tr><td>6</td><td>Connector（Switch 側）</td><td>~2 dB + 反射</td></tr>
+  <tr><td>7</td><td>PCB Trace</td><td>~8 dB</td></tr>
+  <tr><td>8</td><td>Package（NVSwitch 封裝）</td><td>~3 dB</td></tr>
+  <tr><td>9</td><td>RX SerDes</td><td>—（接收端）</td></tr>
+  <tr><th colspan="2">總插入損耗 @ 56 GHz</th><th>≈ -40 dB</th></tr>
+</table>
+
+<div class="callout">
+  <strong>-40 dB 是什麼概念？</strong>訊號功率到達 RX 時只剩下發送時的 <strong>0.01%</strong>（萬分之一）。<br>
+  RX 端必須在這種「殘骸」訊號裡分辨出 PAM4 的 4 個電位。所以才需要 SI 訓練、TX/RX 均衡器、和 FEC 編碼三個工具一起救。
+</div>
+
+<div class="page-break"></div>
+
+<h2>2.3 五階段 SI 訓練流程：工程師的工具箱</h2>
+
+<p>圖 2 中段的 5 張卡片代表 SerDes 工程師量測一條通道時的「標準工作流程」。每個階段回答一個問題：</p>
+
+<h3>STAGE 1 — Lane（物理通道）：「先看跑道長什麼樣」</h3>
+
+<p>第一步：搞清楚這條差動對的<strong>幾何結構</strong>。</p>
+
+<p><strong>什麼是差動對？</strong>兩條訊號線並排走，一條傳 S+，一條傳 S-。RX 收的是兩條之差。好處是<strong>抗共模雜訊</strong>：環境干擾同時打到兩條線，相減就抵消了。</p>
+
+<p><strong>需要量測的變數：</strong></p>
+<ul>
+  <li>線寬 W、線距 S、距地高度 H</li>
+  <li>介電質 εr（板材的電性，Megtron-7 約 3.0）</li>
+  <li>損耗角 tan δ（板材損耗，越小越好，Megtron-7 約 0.002）</li>
+</ul>
+
+<div class="formula">
+目標：差動阻抗 Z₀ = 100 Ω ± 5 %
+</div>
+
+<p><strong>為什麼是 100 Ω？</strong>這是業界對所有高速差動信號的標準。阻抗就像「電線的口徑」。如果整條通道口徑不一致，訊號到不一致的地方就會「撞牆反彈」（reflection），造成 echo。</p>
+
+<p><strong>用什麼工具？</strong>HFSS、Q3D、Polar Si9000 等電磁模擬軟體。</p>
+
+<h3>STAGE 2 — Frequency（頻率掃描）：「用不同節拍敲打它」</h3>
+
+<p>PAM4 訊號的最高有效頻率是 <strong>Nyquist 頻率</strong>：</p>
+
+<div class="formula">
+F<sub>Nyquist</sub> = Baud rate / 2 = 112 GBaud / 2 = <strong>56 GHz</strong>
+</div>
+
+<p>意思是：訊號最快可能 56 GHz 翻一次（每秒 560 億次）。要量測這條通道，必須掃從 DC 到至少 1.5 × F<sub>Nyquist</sub>（約 100 GHz）。</p>
+
+<p><strong>為什麼要掃這麼寬？</strong>因為：</p>
+<ul>
+  <li>主能量在 0 ~ 56 GHz</li>
+  <li>但訊號的<strong>邊緣（rise/fall time）</strong>產生更高頻成分，到 80~100 GHz 都有貢獻</li>
+  <li>漏掉高頻 → 訊號邊緣會變糊 → 眼圖會閉合</li>
+</ul>
+
+<p><strong>用什麼工具？</strong>VNA（Vector Network Analyzer，向量網路分析儀）—— 一台 USD 100 萬等級的儀器，能掃到 110 GHz。</p>
+
+<h3>STAGE 3 — Loss（插入損耗 S₂₁）：「測量被吃掉多少」</h3>
+
+<p><strong>S₂₁ 是什麼？</strong>4 端口 S 參數（Scattering parameters）矩陣的一個元素，代表「訊號從 port 1 進，從 port 2 出」時被吃掉多少。</p>
+
+<p>繪製 <strong>IL(f) 曲線</strong>：橫軸頻率，縱軸 dB。曲線通常是「越高頻越衰減」。</p>
+
+<div class="formula">
+IL(f) = -20 × log₁₀ |S₂₁(f)|     單位：dB
+</div>
+
+<p><strong>FEC budget 規定</strong>：IEEE 802.3df 規定 IL @ F<sub>Nyquist</sub> ≤ -32 dB（卡片中的紅色橫線）。我們的通道是 -28 dB，剩 <strong>4 dB 餘量</strong>，✓ 過。</p>
+
+<div class="tip">
+  <strong>實務做法：</strong>還要量 S₁₁（反射）、S₁₂（隔離）、ICN（積分串擾雜訊）、ILD（IL 偏離 fit 的程度）等次要 metric。一條通道過 spec 不只 IL 一項。
+</div>
+
+<h3>STAGE 4 — α(f)（衰減模型）：「拆解為什麼會衰減」</h3>
+
+<p>整條通道的衰減 = 兩個物理機制的疊加：</p>
+
+<div class="formula">
+α(f) = α<sub>skin</sub> × √f + α<sub>diel</sub> × f
+</div>
+
+<ul>
+  <li><strong>Skin effect（趨膚效應）</strong>：高頻訊號只走在導體表面，有效截面變小，電阻變大。隨 √f 上升。<br><span class="muted">→ 56 GHz 時，銅的有效導電深度只有 0.3 微米</span></li>
+  <li><strong>Dielectric loss（介質損耗）</strong>：介電質（PCB 板材）在高頻下會吸收能量轉成熱。隨 f 線性上升。</li>
+</ul>
+
+<p><strong>為什麼要拆？</strong>知道是哪一項主導，工程師就知道要怎麼救：</p>
+<ul>
+  <li>Skin 主導 → 換更厚、更寬的銅，或用 surface roughness 處理</li>
+  <li>Dielectric 主導 → 換低 tan δ 的板材（Megtron-7 → Megtron-8 → 液晶聚合物 LCP）</li>
+</ul>
+
+<h3>STAGE 5 — TDR（時域反射）：「找路上的坑」</h3>
+
+<p>前面四階段都是<strong>頻域</strong>分析，告訴你「整條」通道有多差。TDR 是<strong>時域</strong>，告訴你「<strong>哪一段</strong>」有問題。</p>
+
+<p><strong>原理</strong>：發一個快速階躍訊號（~20 ps 上升時間）進通道，反射回來的訊號形狀，就是「阻抗 vs 距離」的剖面圖。</p>
+
+<p>從 TDR 波形上（圖 2 卡片 5 的紅色波形）：</p>
+<ul>
+  <li><strong>凸起（高 Z）</strong>：連接器、不夠寬的線寬、anti-pad 太大</li>
+  <li><strong>凹陷（低 Z）</strong>：via stub、太寬的線寬、附近接地不夠</li>
+</ul>
+
+<div class="formula">
+目標：Z(d) = 100 Ω ± 10 %
+</div>
+
+<p><strong>用什麼工具？</strong>Keysight DCA-X、N1055A 高速取樣示波器。</p>
+
+<div class="page-break"></div>
+
+<h2>2.4 套用結果（一）：眼圖（Eye Diagram）</h2>
+
+<p>所有 SI 努力的最終目標：在 RX 端打開一個「能看的眼睛」。</p>
+
+<p><strong>什麼是眼圖？</strong>把接收到的所有 PAM4 訊號疊在同一張圖上（時序對齊）。如果通道好，會看到 <strong>3 個「眼睛」</strong>（4 電位之間的 3 個間隔）—— 圖 2 底部那 3 個綠色框。</p>
+
+<table>
+  <tr><th>眼圖特徵</th><th>意義</th><th>影響</th></tr>
+  <tr><td>眼高（Eye Height）</td><td>上下開口大</td><td>對振幅雜訊容忍度</td></tr>
+  <tr><td>眼寬（Eye Width）</td><td>左右開口大</td><td>對時序抖動（jitter）容忍度</td></tr>
+  <tr><td>眼閉合（Eye Closure）</td><td>連線交織</td><td>已經錯了，必須補</td></tr>
+</table>
+
+<div class="warn">
+  <strong>PAM4 的痛點：</strong>因為要塞 4 個電位進同樣的電壓範圍，每個電位差只剩 NRZ 的 1/3。眼高只有 NRZ 的 1/3 → <strong>對雜訊極敏感</strong>。所以 PAM4 才會大量依賴 RX 均衡器和 FEC。
+</div>
+
+<h2>2.5 套用結果（二）：Link Budget</h2>
+
+<p>就像家庭收支表：把所有「-dB」和「+dB」加總，看看 net margin 是不是大於 0。</p>
+
+<table>
+  <tr><th>項目</th><th>值 (dB)</th><th>說明</th></tr>
+  <tr><td>Channel IL @ 56 GHz</td><td style="color:#B91C1C; font-weight:700;">-40.0</td><td>通道吃掉</td></tr>
+  <tr><td>TX FFE (Feed-Forward Equalization)</td><td style="color:#15803D; font-weight:700;">+6.0</td><td>發送端預加重補償</td></tr>
+  <tr><td>RX CTLE + DFE + FFE</td><td style="color:#15803D; font-weight:700;">+18.0</td><td>接收端類比 + 數位均衡</td></tr>
+  <tr><td>FEC coding gain (KP4)</td><td style="color:#15803D; font-weight:700;">+6.5</td><td>RS(544,514) Reed-Solomon</td></tr>
+  <tr><td>Crosstalk + Jitter penalty</td><td style="color:#B91C1C; font-weight:700;">-3.5</td><td>NEXT/FEXT、Rj、Dj</td></tr>
+  <tr><th>Net margin</th><th style="color:#15803D;">+5.0 ✓</th><th>滿足 BER &lt; 1e-15</th></tr>
+</table>
+
+<h3>各項解釋</h3>
+
+<h4>TX FFE（Feed-Forward Equalization，發送端預加重）</h4>
+<p>知道通道高頻衰減大，所以 TX 在發送之前就把高頻成分「<strong>提前放大</strong>」。經過通道衰減後，剛好平衡回原本的形狀。通常用 3 個 tap（pre-cursor, main, post-cursor）。</p>
+
+<h4>RX CTLE + DFE + FFE（接收端均衡器三件套）</h4>
+<ul>
+  <li><strong>CTLE</strong>（Continuous-Time Linear Equalizer）：類比放大器，補償通道頻率響應</li>
+  <li><strong>DFE</strong>（Decision Feedback Equalizer）：數位反饋，消除 post-cursor ISI（符號間干擾）</li>
+  <li><strong>FFE</strong>（Feed-Forward Equalizer）：數位前饋，消除 pre-cursor ISI</li>
+</ul>
+
+<h4>KP4 FEC（Reed-Solomon Forward Error Correction）</h4>
+<p><strong>KP4 = RS(544, 514)</strong>：每 544 個符號中冗餘 30 個，可以更正最多 15 個錯誤符號。</p>
+<ul>
+  <li><strong>輸入 BER</strong>：1e-4（每 1 萬個 bit 錯 1 個）—— 通道本身的 raw error rate</li>
+  <li><strong>輸出 BER</strong>：1e-15（每 1000 兆個 bit 錯 1 個）—— FEC 修正後的有效 error rate</li>
+  <li><strong>編碼增益</strong>：~6.5 dB（相當於把 SNR 「免費」提高 6.5 dB）</li>
+  <li><strong>代價</strong>：5.5% 的頻寬被冗餘吃掉（544/514 ≈ 1.058）</li>
+</ul>
+
+<div class="tip">
+  <strong>為什麼 PAM4 一定要有 FEC？</strong>沒有 FEC，raw BER 1e-4 等於每秒錯幾億個 bit，根本不能用。FEC 把 BER 從 1e-4 救到 1e-15，相當於「<strong>3000 年才錯一次</strong>」—— 才算可用的通訊鏈路。
+</div>
+
+<h3>Net margin 怎麼算？</h3>
+<div class="formula">
+Net = TX_EQ + RX_EQ + FEC_gain - |IL| - XT - Jitter<br>
+    = 6 + 18 + 6.5 - 40 - 3.5 = <strong>-13 + 18 = +5 dB</strong>
+</div>
+
+<p>工程慣例：預留 <strong>3 ~ 5 dB</strong> margin 以應對溫度、製程、老化等變動。所以 +5 dB 算「剛剛好過關」的設計。</p>
+
+<!-- ============ EPILOGUE ============ -->
+<div class="page-break"></div>
+
+<h1>結語：兩張圖串起來看</h1>
+
+<h2>主圖回答 "What"</h2>
+<p>GB300 NVL72 用了哪些互連技術、各放在哪裡、規格多少。給<strong>系統架構師、AI infra 工程師、產品經理、投資人</strong>看的。</p>
+
+<h2>SI 訓練圖回答 "How"</h2>
+<p>這些互連技術為什麼能跑這麼快、背後的物理層工程是怎麼一回事。給 <strong>SerDes 設計師、PCB 工程師、PHY 驗證工程師</strong>看的。</p>
+
+<h2>兩張合起來：完整視角</h2>
+<p>從「<strong>機房層</strong>」一路看到「<strong>電子在銅線上跑</strong>」。這就是為什麼 NVIDIA 的 AI Factory 能擴展到 EFLOPS 級算力。任何一層出問題，整個系統都要重新設計：</p>
+<ul>
+  <li>SerDes 不夠快 → NVLink 速度提不上去</li>
+  <li>NVLink 太慢 → 機櫃內 GPU 無法協同訓練大模型</li>
+  <li>NVSwitch 不夠多 → 機櫃內 GPU 互聯有瓶頸</li>
+  <li>InfiniBand 不夠快 → SuperPOD 規模上不去</li>
+</ul>
+
+<p>NVIDIA 的競爭優勢，是「<strong>從晶片 IO Die 邊緣的 SerDes，到機房層的 NVSwitch + IB，垂直整合一條完整的高速通訊棧</strong>」。AMD 和 Intel 各自有 GPU，但都還沒有跟它對得上的整套互連方案。</p>
+
+<h2>延伸學習</h2>
+<table>
+  <tr><th>主題</th><th>建議資源</th></tr>
+  <tr><td>NVLink 演進史</td><td>NVIDIA GTC 2024 / 2025 keynote、NVL72 datasheet</td></tr>
+  <tr><td>SerDes / SI 基礎</td><td>Howard Johnson《High-Speed Digital Design》</td></tr>
+  <tr><td>PAM4 / FEC 細節</td><td>IEEE 802.3df / 802.3dj 規範</td></tr>
+  <tr><td>InfiniBand 協議</td><td>InfiniBand Trade Association 規範</td></tr>
+  <tr><td>SuperPOD 架構</td><td>NVIDIA SuperPOD reference architecture (NRA)</td></tr>
+</table>
+
+<div class="cover-band" style="margin-top:15mm;">
+  本文搭配的兩張原圖（可放大查看）：<br>
+  out/nvidia-interconnect.svg · out/nvlink-serdes-si.svg<br>
+  皆位於 GitHub repo：claude/nvidia-tech-diagram-mSLHN 分支
+</div>
+
+</body>
+</html>
